@@ -1,0 +1,104 @@
+# Lógos & História — o que NÃO vai para o repositório.
+# Repositório privado não substitui esta proteção. Antes de "git add -f", pense duas vezes.
+
+# ---- Segredos e configuração local ----
+.env
+.env.*
+!.env.example
+!.env.stage.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+secrets/
+credentials*.json
+client_secret*.json
+service-account*.json
+.pgpass
+
+# ---- Bancos de dados, dumps e backups ----
+db.sqlite3
+*.sqlite3
+*.sqlite
+*.db
+*.dump
+*.dump.sha256
+*.backup
+*.bak
+*.sql.gz
+*dump*.sql
+*backup*.sql
+*.tar
+*.tar.gz
+*.tar.gz.sha256
+*.tgz
+*.zip
+*.7z
+backups/
+pgdata/
+
+# ---- _baseline: guarda os documentos; ignora cópias, backups e saídas geradas ----
+/_baseline/stage_backups/
+/_baseline/pre-*/
+/_baseline/promocao_pendente/animacoes-*/
+/_baseline/api_snapshot*.json
+/_baseline/fp_*.txt
+/_baseline/npm_audit*.txt
+/_baseline/npm_ls.txt
+/_baseline/pip_audit*.txt
+/_baseline/pip_freeze*.txt
+/_baseline/package-lock.antes.json
+
+# ---- Mídias enviadas e arquivos privados (vivem em volumes; restaurados à parte) ----
+backend/media/
+backend/private_documents/
+/media/
+/private_documents/
+
+# ---- Dependências ----
+.venv/
+venv/
+/_tools/audit-venv/
+backend/.local/
+frontend/node_modules/
+node_modules/
+
+# ---- Build, caches, testes e logs ----
+__pycache__/
+*.py[cod]
+backend/staticfiles/
+frontend/dist/
+.vite/
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.eslintcache
+*.tsbuildinfo
+.coverage
+.coverage.*
+coverage/
+htmlcov/
+test-results/
+playwright-report/
+*.log
+logs/
+npm-debug.log*
+# servidores descartáveis usados em testes de interface
+backend/articles/test_zz_*
+
+# ---- Ferramentas locais, IDEs e sistema ----
+.claude/settings.local.json
+.claude/*.local.*
+.claude/worktrees/
+CLAUDE.local.md
+.vscode/
+.idea/
+*.swp
+*~
+*.tmp
+*.temp
+Thumbs.db
+Desktop.ini
+.DS_Store

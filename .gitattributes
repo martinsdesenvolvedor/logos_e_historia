@@ -1,0 +1,27 @@
+# Quebras de linha padronizadas (independe do core.autocrlf de cada computador).
+* text=auto eol=lf
+
+# Executados em contêiner Linux: sempre LF.
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.yml text eol=lf
+*.conf text eol=lf
+*.inc text eol=lf
+
+# Scripts do Windows.
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binários: nunca converter.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary

@@ -1,0 +1,10 @@
+__pycache__
+*.pyc
+.venv
+db.sqlite3
+*.sqlite3
+media
+staticfiles
+.env
+.env.*
+private_documents

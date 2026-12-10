@@ -1,0 +1,203 @@
+BEGIN;
+--
+-- Remove constraint unique_episode_per_theme from model article
+--
+ALTER TABLE "articles_article" DROP CONSTRAINT "unique_episode_per_theme";
+--
+-- Remove index articles_ar_theme_i_39bfa9_idx from article
+--
+DROP INDEX IF EXISTS "articles_ar_theme_i_39bfa9_idx";
+--
+-- Rename field episode_number on article to article_number
+--
+ALTER TABLE "articles_article" RENAME COLUMN "episode_number" TO "article_number";
+--
+-- Change Meta options on article
+--
+-- (no-op)
+--
+-- Change Meta options on category
+--
+-- (no-op)
+--
+-- Change Meta options on theme
+--
+-- (no-op)
+--
+-- Add field youtube_episode to article
+--
+ALTER TABLE "articles_article" ADD COLUMN "youtube_episode" smallint NULL CHECK ("youtube_episode" >= 0);
+--
+-- Add field youtube_season to article
+--
+ALTER TABLE "articles_article" ADD COLUMN "youtube_season" smallint NULL CHECK ("youtube_season" >= 0);
+--
+-- Add field youtube_playlist_url to theme
+--
+ALTER TABLE "articles_theme" ADD COLUMN "youtube_playlist_url" varchar(300) DEFAULT '' NOT NULL;
+ALTER TABLE "articles_theme" ALTER COLUMN "youtube_playlist_url" DROP DEFAULT;
+--
+-- Alter field allow_comments on article
+--
+-- (no-op)
+--
+-- Alter field article_number on article
+--
+-- (no-op)
+--
+-- Alter field author on article
+--
+-- (no-op)
+--
+-- Alter field canonical_url on article
+--
+-- (no-op)
+--
+-- Alter field content on article
+--
+-- (no-op)
+--
+-- Alter field cover on article
+--
+-- (no-op)
+--
+-- Alter field cover_alt on article
+--
+-- (no-op)
+--
+-- Alter field created_at on article
+--
+-- (no-op)
+--
+-- Alter field excerpt on article
+--
+-- (no-op)
+--
+-- Alter field featured on article
+--
+-- (no-op)
+--
+-- Alter field published_at on article
+--
+-- (no-op)
+--
+-- Alter field reading_time on article
+--
+-- (no-op)
+--
+-- Alter field references on article
+--
+-- (no-op)
+--
+-- Alter field seo_description on article
+--
+-- (no-op)
+--
+-- Alter field seo_title on article
+--
+-- (no-op)
+--
+-- Alter field slug on article
+--
+-- (no-op)
+--
+-- Alter field status on article
+--
+-- (no-op)
+--
+-- Alter field subtitle on article
+--
+-- (no-op)
+--
+-- Alter field tags on article
+--
+-- (no-op)
+--
+-- Alter field theme on article
+--
+-- (no-op)
+--
+-- Alter field title on article
+--
+-- (no-op)
+--
+-- Alter field updated_at on article
+--
+-- (no-op)
+--
+-- Alter field video_duration on article
+--
+-- (no-op)
+--
+-- Alter field views on article
+--
+-- (no-op)
+--
+-- Alter field youtube_url on article
+--
+-- (no-op)
+--
+-- Alter field description on category
+--
+-- (no-op)
+--
+-- Alter field icon on category
+--
+-- (no-op)
+--
+-- Alter field name on category
+--
+-- (no-op)
+--
+-- Alter field order on category
+--
+-- (no-op)
+--
+-- Alter field slug on category
+--
+-- (no-op)
+--
+-- Alter field category on theme
+--
+-- (no-op)
+--
+-- Alter field cover on theme
+--
+-- (no-op)
+--
+-- Alter field description on theme
+--
+-- (no-op)
+--
+-- Alter field featured on theme
+--
+-- (no-op)
+--
+-- Alter field name on theme
+--
+-- (no-op)
+--
+-- Alter field slug on theme
+--
+-- (no-op)
+--
+-- Create index articles_ar_theme_number_idx on field(s) theme, article_number of model article
+--
+CREATE INDEX "articles_ar_theme_number_idx" ON "articles_article" ("theme_id", "article_number");
+--
+-- Create constraint unique_article_number_per_theme on model article
+--
+ALTER TABLE "articles_article" ADD CONSTRAINT "unique_article_number_per_theme" UNIQUE ("theme_id", "article_number");
+--
+-- Create constraint article_number_gte_1 on model article
+--
+ALTER TABLE "articles_article" ADD CONSTRAINT "article_number_gte_1" CHECK ("article_number" >= 1);
+--
+-- Create constraint youtube_season_null_or_gte_1 on model article
+--
+ALTER TABLE "articles_article" ADD CONSTRAINT "youtube_season_null_or_gte_1" CHECK (("youtube_season" IS NULL OR "youtube_season" >= 1));
+--
+-- Create constraint youtube_episode_null_or_gte_1 on model article
+--
+ALTER TABLE "articles_article" ADD CONSTRAINT "youtube_episode_null_or_gte_1" CHECK (("youtube_episode" IS NULL OR "youtube_episode" >= 1));
+COMMIT;

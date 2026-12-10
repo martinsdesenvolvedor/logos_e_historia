@@ -1,0 +1,27 @@
+
+[
+ {
+  "id": 3,
+  "slug": "estudos-biblicos",
+  "antes": "Artigos e séries sobre estudos bíblicos.",
+  "depois": "Estudos das Sagradas Escrituras, seus contextos, ensinamentos e princípios de interpretação."
+ },
+ {
+  "id": 4,
+  "slug": "historia-geral",
+  "antes": "Artigos e séries sobre história geral.",
+  "depois": "Civilizações, culturas, personagens e acontecimentos que marcaram a trajetória da humanidade."
+ },
+ {
+  "id": 2,
+  "slug": "historia-da-igreja",
+  "antes": "Artigos e séries sobre história da igreja.",
+  "depois": "A trajetória do cristianismo, seus movimentos, personagens e transformações ao longo dos séculos."
+ },
+ {
+  "id": 1,
+  "slug": "teologia",
+  "antes": "Artigos e séries sobre teologia.",
+  "depois": "Estudos sobre doutrinas, fundamentos da fé cristã, correntes teológicas e pensamento cristão."
+ }
+]

@@ -1,0 +1,73 @@
+name: logos-historia-stage
+
+# Ambiente de ENSAIO isolado do Logos & História: rede própria, sem portas do banco/backend no host e com volumes
+# EXCLUSIVOS do ensaio (logos_stage_pgdata e logos_stage_media). Nunca monta o volume operacional logos_media. Segredos em ./.env.stage (nunca versionar).
+x-backend-env: &backend-env
+  DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?}
+  DJANGO_DEBUG: "False"
+  DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:?}
+  DJANGO_CORS_ALLOWED_ORIGINS: ${DJANGO_CORS_ALLOWED_ORIGINS:?}
+  FRONTEND_URL: ${FRONTEND_URL:?}
+  DATABASE_URL: postgresql://${POSTGRES_USER:?}:${POSTGRES_PASSWORD:?}@db:5432/${POSTGRES_DB:?}
+  EMAIL_BACKEND: django.core.mail.backends.locmem.EmailBackend
+
+services:
+  db:
+    image: postgres:16.15-alpine
+    container_name: logos_stage_db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?}
+      POSTGRES_USER: ${POSTGRES_USER:?}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    volumes: [logos_stage_pgdata:/var/lib/postgresql/data]
+    networks: [logos_stage_net]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  backend:
+    build: ./backend
+    image: logos-historia-backend:next
+    container_name: logos_stage_backend
+    environment: *backend-env
+    volumes: [logos_stage_media:/app/media]
+    networks: [logos_stage_net]
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen(u.Request('http://127.0.0.1:8000/api/categories/', headers={'Host':'localhost'}), timeout=4)"]
+      interval: 10s
+      timeout: 6s
+      retries: 6
+      start_period: 15s
+
+  migrate:  # manual: docker compose -f docker-compose.stage.yml --env-file .env.stage --profile tools run --rm migrate
+    image: logos-historia-backend:next
+    profiles: [tools]
+    environment: *backend-env
+    command: ["python", "manage.py", "migrate", "--noinput"]
+    networks: [logos_stage_net]
+    depends_on:
+      db: {condition: service_healthy}
+
+  frontend:
+    build: ./frontend
+    image: logos-historia-frontend:next
+    container_name: logos_stage_frontend
+    ports: ["127.0.0.1:8089:80"]
+    volumes: [logos_stage_media:/srv/media:ro]
+    networks: [logos_stage_net]
+    depends_on:
+      backend: {condition: service_healthy}
+
+networks:
+  logos_stage_net:
+    name: logos_stage_net
+
+volumes:
+  logos_stage_pgdata:
+    name: logos_stage_pgdata
+  logos_stage_media:
+    name: logos_stage_media
